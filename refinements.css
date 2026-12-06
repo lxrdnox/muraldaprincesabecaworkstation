@@ -1,0 +1,48 @@
+/* Ajustes sobre os componentes originais; identidade e decoração preservadas. */
+html { scroll-padding-top: 90px; }
+body { min-height: 100dvh; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+img { max-width: 100%; object-fit: contain; }
+button, input, textarea, select { font: inherit; }
+button, a, [data-filter] { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #a33979; outline-offset: 3px; }
+.hero-right, .hero-left, .card, .card-body, .reply-panel, .hero-music-daily { min-width: 0; }
+.card-title, .card-msg, .reply-text, .hero-sub, .chat-text { overflow-wrap: anywhere; }
+.card-msg { line-height: 1.75; }
+.sidebar-title, .sidebar-num, .page-footer, .empty-state { color: #87536f; }
+.sidebar-item, .nav-link, .filter-btn { min-height: 44px; }
+.sidebar-item { width: 100%; text-align: left; border: 0; background: transparent; }
+.card-image-buttons { flex-wrap: wrap; }
+.card-image-add, .card-image-remove { min-height: 44px; }
+.add-modal-close, .chat-close { min-width: 44px; min-height: 44px; }
+input, textarea, button, a { scroll-margin-block: 100px; }
+.card-image { aspect-ratio: 4 / 3; object-fit: contain; background: #fff8fb; }
+.feed-status { color: #87536f; font: 600 14px/1.6 'Nunito',sans-serif; margin: 16px 0; }
+.feed-more { border: 1px solid #efc9dc; border-radius: 24px; background: #fff4fa; color: #9b2447; padding: 12px 22px; min-height: 44px; cursor: pointer; }
+.feed-more:disabled { opacity: .65; cursor: wait; }
+.add-modal, .card-expanded-clone { max-width: calc(100vw - 24px); max-height: calc(100dvh - 32px); overscroll-behavior: contain; }
+.card-expanded-clone.with-replies { overflow-y: auto !important; }
+.chat-launch { bottom: calc(16px + env(safe-area-inset-bottom)); }
+.fab-add { bottom: calc(16px + env(safe-area-inset-bottom)); }
+.chat-shell { min-height: 0; }
+.chat-head, .chat-compose, .chat-status, .chat-session { flex-shrink: 0; }
+.chat-messages { overscroll-behavior: contain; overflow-anchor: none; }
+@media(max-width:900px) { .sidebar { max-width: 100%; } }
+@media(max-width:768px) {
+ .hero, .content { padding-inline: 16px; }
+ .hero-music-history-card { margin-top: 20px; }
+ .hero-right, .hero-music-daily { max-width: 100%; }
+ .card-msg, .reply-text { font-size: 14px; }
+ input, textarea, select, .chat-compose textarea { font-size: 16px; }
+ .add-modal { padding: 20px 16px; }
+ .card-expanded-clone .card-images { grid-template-columns: 1fr; }
+ .filterbar { gap: 8px; }
+ .page-footer { flex-wrap: wrap; }
+ .sidebar { flex-wrap: wrap; overflow: visible; gap: 12px 0; }
+ .sidebar-section { flex: 1 1 150px; min-width: 0; }
+ #sidebarMonths { max-height: 200px; overflow-y: auto; overscroll-behavior: contain; }
+}
+@media(max-height:560px) { .chat-head { padding: 8px 14px; } .chat-head p { display:none; } .chat-compose textarea { min-height:44px; max-height:80px; } .chat-status { padding-block:4px; } }
+@media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.expanded-close { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #efc9dc; color: #9b2447; background: #fff4fa; font-size: 24px; z-index: 2; cursor: pointer; }
+.card-expanded-clone .card-top-row { padding-right: 40px; }

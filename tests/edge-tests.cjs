@@ -1,0 +1,30 @@
+require('fs').mkdirSync('tests/artifacts',{recursive:true});
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs'),assert=require('assert');
+(async()=>{
+ const b=await chromium.launch({channel:'msedge',headless:true});const p=await b.newPage({viewport:{width:375,height:700},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ await p.route('https://**/*',r=>r.abort());await p.addInitScript({path:'tests/mock-firebase.js'});await p.addInitScript(()=>testDB.failRead(true));
+ await p.goto('file:///'+path.resolve('./index.html').replaceAll('\\','/'));await p.waitForTimeout(100);
+ assert((await p.locator('.feed-status').first().textContent()).includes('Não foi possível carregar'));
+ await p.evaluate(()=>testDB.failRead(false));await p.locator('.feed-more').click();await p.waitForSelector('.card[data-id]');
+ assert.equal(await p.locator('.cards-grid .card').count(),24);
+ await p.waitForSelector('[data-value="2025-11"]');await p.locator('[data-value="2025-11"]').click();await p.waitForTimeout(100);
+ assert(await p.locator('.cards-grid .card').evaluateAll(ns=>ns.length>0&&ns.every(n=>n.dataset.month==='2025-11')));
+ await p.locator('[data-value="2026-11"]').click();await p.waitForTimeout(100);
+ assert(await p.locator('.cards-grid .card').evaluateAll(ns=>ns.length>0&&ns.every(n=>n.dataset.month==='2026-11')));
+ await p.locator('.nav-link[data-value="all"]').click();await p.waitForTimeout(100);
+ await p.locator('.filter-btn[data-filter="pinned"]').click();await p.waitForTimeout(100);assert(await p.locator('.cards-grid .card').evaluateAll(ns=>ns.length>0&&ns.every(n=>n.dataset.pinned==='true')));
+ await p.locator('.filter-btn[data-filter="pinned"]').click();await p.waitForTimeout(100);
+ await p.locator('[data-id="m000"]').click();await p.locator('.reply-form textarea').fill('Rascunho mantido');
+ await p.evaluate(()=>{testDB.tables.mensagens[0].data={...testDB.tables.mensagens[0].data,title:'Atualização com cartão aberto',imageData:{id:'image-test',url:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',width:1,height:1}};testDB.broadcast();});
+ assert.equal(await p.locator('.card-expanded-clone .card-title').textContent(),'Atualização com cartão aberto');assert.equal(await p.locator('.reply-form textarea').inputValue(),'Rascunho mantido');assert.equal(await p.locator('.card-expanded-clone .card-image').count(),1);
+ await p.evaluate(()=>{testDB.tables.mensagens[0].data={...testDB.tables.mensagens[0].data,imageData:null};testDB.broadcast();});assert.equal(await p.locator('.card-expanded-clone .card-image').count(),0);
+ await p.evaluate(()=>testDB.failWrite(true));await p.locator('.reply-submit').click();await p.waitForTimeout(50);assert.equal(await p.locator('.reply-form textarea').inputValue(),'Rascunho mantido');
+ await p.evaluate(()=>testDB.failWrite(false));await p.locator('.reply-submit').click();await p.waitForTimeout(50);assert.equal(await p.locator('.reply-form textarea').inputValue(),'');assert((await p.locator('.reply-list').textContent()).includes('Rascunho mantido'));
+ await p.locator('.expanded-close').click();await p.waitForTimeout(300);
+ await p.evaluate(()=>{testDB.login();testDB.cache(false);});await p.locator('#chatOpen').click();await p.waitForSelector('.chat-message');
+ await p.setViewportSize({width:375,height:350});await p.waitForTimeout(100);const rect=await p.locator('#chatSend').boundingBox();assert(rect.y>=0&&rect.y+rect.height<=350);
+ await p.locator('#chatText').fill('Envio confirmado');await p.locator('#chatSend').click();await p.waitForTimeout(100);assert.equal(await p.locator('#chatText').inputValue(),'');assert.equal(await p.locator('.chat-text').filter({hasText:'Envio confirmado'}).count(),1);
+ await p.locator('#chatClose').click();await p.waitForTimeout(50);assert.equal(await p.evaluate(()=>testDB.listeners()),1); // Only the mural query remains; document listeners use a separate stub.
+ const tests=['Falha de leitura e nova tentativa','Meses com mesmo nome em 2025/2026','Filtro de fixados','Cartão aberto preserva resposta durante atualização','Imagem adicionada/removida no cartão aberto','Resposta falha preserva texto; sucesso aparece','Reduced motion e viewport móvel','Chat em viewport de 350px de altura','Envio confirmado sem duplicação','Chat e respostas cancelam listeners ao fechar'];
+ fs.writeFileSync('tests/artifacts/edge-test-results.json',JSON.stringify(tests,null,2));await b.close();console.log(tests.join('\n'));
+})().catch(e=>{console.error(e);process.exit(1)});

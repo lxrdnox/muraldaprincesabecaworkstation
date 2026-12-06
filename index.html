@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mural da Princesa Beca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mural.css">
+<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="refinements.css">
+</head>
+<body>
+
+
+<!-- TOP NAV -->
+<div class="topnav">
+  <div class="nav-brand">
+    <img alt="" width="22" height="22" src="assets/a194b0756b0186b4.gif" style="width:22px;height:22px;image-rendering:pixelated;vertical-align:middle;">
+    mural da minha princesa <img alt="" width="22" height="22" src="assets/a194b0756b0186b4.gif" style="width:22px;height:22px;image-rendering:pixelated;vertical-align:middle;">
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" data-filter="month" data-value="all">Todos</button>
+    <span class="nav-badge" id="navBadgeDias">1º dia</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">diário visual</div>
+    <h1><img alt="" width="32" height="32" src="assets/1dcd6c57e6d7b438.gif" style="width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;"> um cantinho <img alt="" width="32" height="32" src="assets/b64e007804f9ceb9.gif" style="width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;"><br><img alt="" width="32" height="32" src="assets/2eb44eaf67d1e1c5.gif" style="width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;"> <span>apenas para você</span> <img alt="" width="32" height="32" src="assets/2eb44eaf67d1e1c5.gif" style="width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;"></h1>
+    <p class="hero-sub">Cada entrada é uma memória guardada com carinho. Um dia de cada vez, pra você. <img alt="" width="22" height="22" src="assets/afea7f452ced5e6b.gif" style="width:22px;height:22px;image-rendering:pixelated;vertical-align:middle;"></p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" id="statEntradas">0</span>
+        <span class="stat-label">entradas</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" id="statDias">1</span>
+        <span class="stat-label" id="statDiasLabel">dia</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">∞</span>
+        <span class="stat-label">amor</span>
+      </div>
+    </div>
+    <a class="hero-music hero-music-history-card music-history-open" href="musicas.html">
+      <span class="history-gift-title"><img width="240" height="240" class="history-gift" src="assets/66017bc4f0e11235.gif" alt="" aria-hidden="true"><span>Músicas que te dedico neste mural.</span><img width="240" height="240" class="history-gift" src="assets/66017bc4f0e11235.gif" alt="" aria-hidden="true"></span>
+      <small class="history-description"><img width="240" height="240" class="history-description-gif" src="assets/0fa3fc526dd99ac9.gif" alt="" aria-hidden="true"><span>Registro de todas as músicas do mural</span><img width="240" height="240" class="history-description-gif" src="assets/0fa3fc526dd99ac9.gif" alt="" aria-hidden="true"></small>
+      <span class="history-click-hint"><span>Clique aqui para ver as músicas</span><img width="240" height="240" class="history-click-gif" src="assets/46006ff6742bd688.gif" alt="" aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="hero-right">
+    <section class="hero-music hero-music-daily" aria-labelledby="heroMusicTitle">
+      <div class="hero-music-title" id="heroMusicTitle"><img width="240" height="240" class="hero-music-icon" src="assets/985eb98690c2fb15.gif" alt="Hello Kitty acenando"><span>Música que te dedico para o dia: <span id="heroMusicDate"></span></span><img width="240" height="240" class="hero-music-icon" src="assets/e925c40e3eafd712.gif" alt="Hello Kitty e Dear Daniel"></div>
+      <div class="hero-music-empty" id="heroMusicEmpty">Cole um link do YouTube Music abaixo para escolher a música do dia 💖</div>
+      <div class="hero-music-player" id="heroMusicPlayer" hidden></div>
+      <div class="hero-music-dedication" id="heroMusicDedication" hidden aria-live="polite">
+        <p class="hero-music-saved-name" id="heroMusicSavedName" hidden></p>
+        <p class="hero-music-saved-note" id="heroMusicSavedNote" hidden></p>
+      </div>
+      <form class="hero-music-form" id="heroMusicForm">
+        <input class="hero-music-input" id="heroYoutubeInput" type="text" inputmode="url" autocomplete="off" placeholder="cole o link do YouTube Music" aria-label="Link do YouTube Music">
+        <button class="hero-music-save" id="heroMusicSave" type="submit" style="--hero-replace-gif: url('assets/6bcc3fe0bb099a54.gif')">salvar</button>
+        <input class="hero-music-input hero-music-detail" id="heroMusicName" type="text" maxlength="120" placeholder="Nome da música e artista (opcional)" aria-label="Nome da música e artista (opcional)">
+        <textarea class="hero-music-input hero-music-detail" id="heroMusicNote" maxlength="500" placeholder="Escolhi essa música porque… (opcional)" aria-label="Por que escolhi esta música (opcional)"></textarea>
+      </form>
+      <p class="hero-music-status" id="heroMusicStatus" aria-live="polite"></p>
+
+    </section>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filterbar">
+  <span class="filter-label">filtrar</span>
+  <button class="filter-btn active" data-filter="mood" data-value="all">Todos <span class="filter-count" id="fCountAll">0</span></button>
+  <button class="filter-btn" data-filter="mood" data-value="apaixonado"><img alt="" width="16" height="16" src="assets/7bbf6fcab0dff207.gif" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;"> apaixonado <span class="filter-count" id="fCountApaixonado">0</span></button>
+  <button class="filter-btn" data-filter="mood" data-value="saudade"><img alt="" width="16" height="16" src="assets/795dcf3468374674.gif" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;"> saudade <span class="filter-count" id="fCountSaudade">0</span></button>
+  <button class="filter-btn" data-filter="mood" data-value="feliz"><img alt="" width="16" height="16" src="assets/aaa2fd4348ba7812.gif" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;"> feliz <span class="filter-count" id="fCountFeliz">0</span></button>
+  <button class="filter-btn" data-filter="mood" data-value="animado"><img alt="" width="16" height="16" src="assets/85c5416f9777763a.gif" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;"> animado <span class="filter-count" id="fCountAnimado">0</span></button>
+  <button class="filter-btn" data-filter="pinned" data-value="true">📌 fixados <span class="filter-count" id="fCountPinned">0</span></button>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">meses</div>
+      <div id="sidebarMonths"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">personagem</div>
+      <div class="sidebar-item" data-filter="character" data-value="hk">
+        <img alt="" width="18" height="18" src="assets/35573d8cdd0f721b.gif" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:middle;">
+        Hello Kitty
+        <span class="sidebar-num" id="sCharHk">0</span>
+      </div>
+      <div class="sidebar-item" data-filter="character" data-value="ku">
+        <img alt="" width="18" height="18" src="assets/b809f315032bd672.gif" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:middle;">
+        Kuromi
+        <span class="sidebar-num" id="sCharKu">0</span>
+      </div>
+      <div class="sidebar-item" data-filter="character" data-value="mm">
+        <img alt="" width="18" height="18" src="assets/ba840febde78bce5.gif" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:middle;">
+        My Melody
+        <span class="sidebar-num" id="sCharMm">0</span>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">humor</div>
+      <div class="sidebar-item" data-filter="mood" data-value="apaixonado"><img alt="" width="16" height="16" src="assets/7bbf6fcab0dff207.gif" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;"> apaixonado <span class="sidebar-num" id="sMoodApaixonado">0</span></div>
+      <div class="sidebar-item" data-filter="mood" data-value="saudade"><img alt="" width="16" height="16" src="assets/795dcf3468374674.gif" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;"> saudade <span class="sidebar-num" id="sMoodSaudade">0</span></div>
+      <div class="sidebar-item" data-filter="mood" data-value="feliz"><img alt="" width="16" height="16" src="assets/aaa2fd4348ba7812.gif" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;"> feliz <span class="sidebar-num" id="sMoodFeliz">0</span></div>
+      <div class="sidebar-item" data-filter="mood" data-value="animado"><img alt="" width="16" height="16" src="assets/85c5416f9777763a.gif" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;"> animado <span class="sidebar-num" id="sMoodAnimado">0</span></div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <div class="month-header" id="monthHeader" style="display:none">
+      <span class="month-title" id="monthHeaderTitle">🌸</span>
+      <div class="month-line"></div>
+      <span class="month-count" id="monthHeaderCount">0 entradas</span>
+    </div>
+
+    <div class="cards-grid">
+    </div>
+
+    <div class="empty-state" id="emptyState" style="display:none">
+      <span class="empty-emoji">🌷</span>
+      <p>nenhuma entrada por aqui ainda...</p>
+    </div>
+  </main>
+</div>
+
+<!-- BOTÃO FLUTUANTE + FORMULÁRIO DE NOVA MENSAGEM -->
+<button id="fabAdd" class="fab-add" title="nova mensagem">+</button>
+
+<div class="mural-overlay" id="addOverlay"></div>
+<div class="add-modal" id="addModal">
+  <div class="add-modal-header">
+    <span>✏️ nova mensagem</span>
+    <button type="button" class="add-modal-close" id="addModalClose">✕</button>
+  </div>
+  <form id="addForm" class="add-form">
+    <label>
+      personagem
+      <select id="fCharacter" required>
+        <option value="hk">Hello Kitty</option>
+        <option value="ku">Kuromi</option>
+        <option value="mm">My Melody</option>
+      </select>
+    </label>
+    <label>
+      humor
+      <select id="fMood" required>
+        <option value="apaixonado">💖 apaixonado</option>
+        <option value="saudade">💜 saudade</option>
+        <option value="feliz">✨ feliz</option>
+        <option value="animado">🌱 animado</option>
+      </select>
+    </label>
+    <label>
+      título
+      <input type="text" id="fTitle" maxlength="60" placeholder="um título curtinho" required>
+    </label>
+    <label>
+      mensagem
+      <textarea id="fMessage" rows="4" maxlength="5000" placeholder="escreva aqui..." required></textarea>
+    </label>
+    <label class="add-form-check">
+      <input type="checkbox" id="fPinned">
+      fixar essa mensagem no topo
+    </label>
+    <label class="add-form-check">
+      <input type="checkbox" id="fFromRebeca">
+      destacar como mensagem da Rebeca ✨
+    </label>
+    <button type="submit" class="add-form-submit" id="addFormSubmit">publicar no mural 💌</button>
+    <p class="add-form-status" id="addFormStatus"></p>
+  </form>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <img width="240" height="240" class="footer-kuromi" src="assets/bfa155e77246014c.gif" alt="kuromi">
+  feito com muito amor para você, minha princesa
+  <img width="240" height="240" class="footer-kuromi" src="assets/bfa155e77246014c.gif" alt="kuromi">
+</div>
+
+<!-- OVERLAY DE DESTAQUE -->
+<div class="mural-overlay" id="muralOverlay"></div>
+
+<!-- SDK do Firebase (banco de dados compartilhado — Firestore) -->
+<script src="music-date.js"></script>
+<script src="data-services.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<!-- SDK do EmailJS (envio de e-mail direto do navegador) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script src="mural.js"></script>
+
+<button type="button" class="chat-launch" id="chatOpen" aria-haspopup="dialog" aria-controls="privateChat">💬 Nosso chat</button>
+<dialog class="private-chat" id="privateChat" aria-labelledby="privateChatTitle">
+  <div class="chat-shell">
+    <header class="chat-head">
+      <div><h2 id="privateChatTitle">Nosso chat</h2><p>Conversar.</p></div>
+      <button type="button" class="chat-close" id="chatClose" aria-label="Fechar chat">×</button>
+    </header>
+    <div class="chat-session" id="chatSession" hidden><span class="chat-account" id="chatAccount"></span><button type="button" class="chat-signout" id="chatSignOut">Sair</button></div>
+    <section class="chat-gate" id="chatGate">
+      <div class="chat-gate-icon" aria-hidden="true">🔐</div>
+      <h3>Tem carinho esperando aqui</h3>
+      <p>Entre com sua conta Google para conversar.<br>Este espaço é reservado para nós dois</p>
+      <button type="button" class="chat-primary" id="chatSignIn">Entrar com Google</button>
+    </section>
+    <section class="chat-room" id="chatRoom" aria-label="Conversa privada" hidden>
+      <ol class="chat-messages" id="chatMessages" aria-label="Mensagens da conversa"></ol>
+      <form class="chat-compose" id="chatForm">
+        <label for="chatText">Sua mensagem</label>
+        <textarea id="chatText" maxlength="2000" placeholder="Escreva um carinho…" required></textarea>
+        <div class="chat-compose-footer"><span class="chat-counter" id="chatCounter">0 / 2000</span><button type="submit" class="chat-primary" id="chatSend">Enviar 💌</button></div>
+      </form>
+    </section>
+    <p class="chat-status" id="chatStatus" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<script src="chat.js"></script>
+
+</body>
+</html>

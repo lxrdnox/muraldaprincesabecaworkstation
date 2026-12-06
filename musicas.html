@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Músicas que te dedico neste mural, minha princesa.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="refinements.css">
+<style>
+    
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #68223f; background: #fdf4f8; font-family: 'Inter', sans-serif; min-height: 100vh; }
+    main { max-width: 1080px; margin: auto; padding: 36px 24px 64px; }
+    a { color: #a82961; }
+    .back { display: inline-block; text-decoration: none; border: 1px solid #efc9dc; border-radius: 24px; padding: 10px 16px; background: #fff; font-size: 13px; }
+    header { margin: 44px 0 30px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 10px; color: #a82961; }
+    h1 { font: 900 clamp(22px, 3.5vw, 30px)/1.2 'Nunito', sans-serif; margin: 12px 0; }
+    header p { color: #9b5675; font-size: 14px; line-height: 1.7; }
+    #musicHistoryCount { font-size: 18px; white-space: nowrap; }
+    .music-history-status { color: #9b5675; font-size: 13px; line-height: 1.6; }
+    .music-history-list { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .music-history-item { background: #fffafc; border: 1px solid #efc9dc; border-radius: 18px; padding: 24px; box-shadow: 0 8px 24px #c0366a08; overflow-wrap: anywhere; }
+    .music-history-date { display: block; font-size: 11px; color: #9b5675; margin-bottom: 12px; }
+    .music-history-name { font: 800 20px/1.4 'Nunito', sans-serif; }
+    .music-history-note { white-space: pre-wrap; font-size: 14px; line-height: 1.7; color: #7a4060; }
+    .music-history-link { display: inline-block; margin-top: 16px; font-size: 13px; font-weight: 600; }
+    .music-history-more { display: block; margin: 26px auto 0; border: 1px solid #efc9dc; border-radius: 24px; padding: 12px 22px; background: white; color: #a82961; font: 800 14px 'Nunito', sans-serif; cursor: pointer; }
+    [hidden] { display: none !important; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #c0366a; outline-offset: 4px; }
+    @media (max-width: 620px) { main { padding: 24px 16px 40px; } .music-history-list { grid-template-columns: 1fr; } header { margin-top: 30px; } }
+  
+    body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('assets/492e135e75d99d5f.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: 0;
+  }
+    main { position: relative; z-index: 1; }
+      .back { position: relative; z-index: 1; margin: 16px 0 0 16px; }
+    main { padding-top: 0; }
+    @media (max-width: 620px) { main { padding-top: 0; } }
+      main { margin-left: 0; margin-right: auto; text-align: left; }
+    .music-page-title { display: flex; align-items: center; justify-content: flex-start; gap: 4px; }
+    .music-page-title > span { min-width: 0; }
+    .music-title-gif { width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; image-rendering: pixelated; }
+    .music-history-more { margin-left: 0; margin-right: auto; }
+    @media (max-width: 620px) {
+      .music-page-title { gap: 4px; }
+      .music-title-gif { width: 36px; height: 36px; }
+    }
+      #musicHistoryCount.music-count-subtitle { font: 600 14px/1.5 'Nunito', sans-serif; color: #9b5675; margin: 6px 0 12px; white-space: normal; }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← Voltar ao mural</a>
+  <main>
+    <header>
+      <h1 class="music-page-title"><img class="music-title-gif" src="assets/b87e0b302675a1b6.gif" alt="" aria-hidden="true"><span>Músicas que te dedico neste mural</span><img class="music-title-gif" src="assets/b87e0b302675a1b6.gif" alt="" aria-hidden="true"></h1>
+      <p>As músicas que escolho para você, a cada dia da minha vida, são pedaços do que sinto por ti, Rebeca. Em cada letra, um carinho, em cada melodia, uma saudade, um desejo, uma forma de te dizer o que nem sempre consigo pôr em palavras</p>
+    </header>
+    <p id="musicHistoryCount" class="music-count-subtitle" role="status">Contador de músicas: carregando…</p>
+    <ol id="musicHistoryList" class="music-history-list" aria-label="Músicas salvas, da mais recente para a mais antiga"></ol>
+    <button id="musicHistoryMore" class="music-history-more" type="button" hidden>Ver mais músicas</button>
+  </main>
+  <script src="data-services.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+(function () {
+  var firebaseConfig = {
+    apiKey: "AIzaSyBfHARsW44dZrIrCAZ14MXhYFkBAFOFohU",
+    authDomain: "muraldabebeca.firebaseapp.com",
+    projectId: "muraldabebeca",
+    storageBucket: "muraldabebeca.firebasestorage.app",
+    messagingSenderId: "506473995430",
+    appId: "1:506473995430:web:d26f7aad0d92446cb3e867"
+  };
+  var db = null;
+  if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+  }
+  function youtubeEmbedData(rawUrl) {
+    var value = String(rawUrl || '').trim();
+    if (!value) return null;
+    try {
+      var parsed = new URL(value);
+      var hostname = parsed.hostname.toLowerCase().replace(/^www\./, '');
+      var parts = parsed.pathname.split('/').filter(Boolean);
+      var videoId = '';
+      var playlistId = parsed.searchParams.get('list') || '';
+
+      if (hostname === 'youtu.be') {
+        videoId = parts[0] || '';
+      } else if (hostname === 'youtube.com' || hostname === 'm.youtube.com' || hostname === 'music.youtube.com') {
+        if (parts[0] === 'watch') videoId = parsed.searchParams.get('v') || '';
+        if (parts[0] === 'embed' || parts[0] === 'shorts') videoId = parts[1] || '';
+      } else {
+        return null;
+      }
+
+      if (/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) {
+        return { url: 'https://www.youtube-nocookie.com/embed/' + videoId + '?rel=0' };
+      }
+      if (/^[A-Za-z0-9_-]{10,80}$/.test(playlistId)) {
+        return { url: 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(playlistId) + '&rel=0' };
+      }
+      return null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  var historyList = document.getElementById('musicHistoryList');
+  var historyStatus = document.getElementById('musicHistoryCount');
+  var historyCount = document.getElementById('musicHistoryCount');
+  var historyMore = document.getElementById('musicHistoryMore');
+  var musicHistoryEntries = [];
+  var currentMusic = {};
+  var historyFailed = false;
+  var musicDateFormat = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric'
+  });
+
+  function musicDate(entry) {
+    var date = entry.dateISO ? new Date(entry.dateISO) :
+      (entry.updatedAt && entry.updatedAt.toDate ? entry.updatedAt.toDate() : null);
+    return date && !isNaN(date.getTime()) ? date : null;
+  }
+
+  var historyTotal=null, musicFeed=null, stopCurrent=null;
+  async function refreshMusicCount() {
+    try { historyTotal=await MuralData.count('configuracoes',[['type','EQUAL','music-history']]);renderMusicHistory(); }
+    catch(error) {historyFailed=true;renderMusicHistory();}
+  }
+  function renderMusicHistory() {
+    var entries = musicHistoryEntries.slice();
+    // A música anterior ao histórico fica visível e será preservada na próxima troca.
+    if (currentMusic.youtubeUrl && !currentMusic.historyId) {
+      entries.push(currentMusic);
+    }
+    entries.sort(function (a, b) {
+      return (musicDate(b) || 0) - (musicDate(a) || 0);
+    });
+    historyList.textContent = '';
+    historyCount.textContent = 'Contador de músicas: ' + (historyTotal === null ? 'indisponível' : historyTotal + (currentMusic.youtubeUrl && !currentMusic.historyId ? 1 : 0)) + (historyFailed ? ' · não foi possível atualizar' : '');
+    entries.forEach(function (entry) {
+      var item = document.createElement('li');
+      item.className = 'music-history-item';
+      var date = musicDate(entry);
+      var time = document.createElement(date ? 'time' : 'span');
+      time.className = 'music-history-date';
+      if (date) time.dateTime = date.toISOString();
+      time.textContent = date ? musicDateFormat.format(date) : 'Data não registrada';
+      var name = document.createElement('div');
+      name.className = 'music-history-name';
+      name.textContent = entry.name || 'Último Romance';
+      item.appendChild(time);
+      item.appendChild(name);
+      if (entry.note) {
+        var note = document.createElement('p');
+        note.className = 'music-history-note';
+        note.textContent = entry.note;
+        item.appendChild(note);
+      }
+      if (youtubeEmbedData(entry.youtubeUrl)) {
+        var link = document.createElement('a');
+        link.className = 'music-history-link';
+        // Usa somente a URL de reprodução validada, nunca o protocolo recebido.
+        var playback = new URL(youtubeEmbedData(entry.youtubeUrl).url);
+        link.href = playback.pathname === '/embed/videoseries'
+          ? 'https://www.youtube.com/playlist?list=' + encodeURIComponent(playback.searchParams.get('list'))
+          : 'https://www.youtube.com/watch?v=' + encodeURIComponent(playback.pathname.split('/').pop());
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Ouvir de novo ↗';
+        item.appendChild(link);
+      }
+      historyList.appendChild(item);
+    });
+    historyMore.hidden = musicFeed ? musicFeed.done : true;
+  }
+
+  historyMore.addEventListener('click', function () {
+    if(musicFeed) musicFeed.more();
+  });
+
+
+  if (db) {
+    stopCurrent = db.collection('configuracoes').doc('musica-do-dia').onSnapshot(function (doc) {
+      currentMusic = doc.exists ? doc.data() : {};
+      renderMusicHistory();
+    }, function () {
+      historyFailed = true;
+      renderMusicHistory();
+    });
+    musicFeed = new MuralData.Feed({
+      size:10,button:historyMore,
+      query:function(){return db.collection('configuracoes').where('type','==','music-history').orderBy('dateISO','desc');},
+      reset:function(){musicHistoryEntries=[];},
+      status:function(text,busy,error){historyMore.disabled=busy;historyFailed=!!error;historyMore.textContent=error?'Tentar novamente':'Ver mais músicas';if(error)historyCount.textContent=text;},
+      render:function(docs){musicHistoryEntries=docs.map(function(doc){return doc.data();});historyFailed=false;renderMusicHistory();refreshMusicCount();}
+    });
+    musicFeed.setFilters({});
+    refreshMusicCount();
+    window.addEventListener('pagehide',function(){musicFeed.stop();if(stopCurrent)stopCurrent();});
+    window.addEventListener('pageshow',function(e){if(e.persisted)location.reload();});
+
+  } else {
+    historyCount.textContent = 'Contador de músicas: indisponível';
+  }
+
+})();
+  </script>
+</body>
+</html>
