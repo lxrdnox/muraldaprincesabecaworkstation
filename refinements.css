@@ -46,3 +46,45 @@ input, textarea, button, a { scroll-margin-block: 100px; }
 
 .expanded-close { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #efc9dc; color: #9b2447; background: #fff4fa; font-size: 24px; z-index: 2; cursor: pointer; }
 .card-expanded-clone .card-top-row { padding-right: 40px; }
+
+/* Mensagens da Beca recebem um tratamento de carta dentro do mural. */
+.card.rebeca-post {
+  border: 1px solid #ec75a6;
+  background: radial-gradient(circle at 100% 0, #ffe4f0 0, transparent 42%),
+              linear-gradient(155deg, #fff3f9 0%, #fffafd 62%, #fff 100%);
+  box-shadow: 0 7px 22px rgba(184, 50, 105, .13);
+}
+.card.rebeca-post .card-accent {
+  height: 5px;
+  background: linear-gradient(90deg, #ed5c98, #ffa9cd 58%, #ffe0ee);
+}
+.card.rebeca-post .card-body { padding-top: 16px; }
+.card.rebeca-post .rebeca-tag {
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid #f7b9d3;
+  border-radius: 8px;
+  background: #ffe2ee;
+  box-shadow: 0 2px 0 rgba(197, 59, 111, .08);
+  color: #a32660;
+  line-height: 1.3;
+}
+.card.rebeca-post .card-title { color: #93244f; }
+.card.rebeca-post .card-msg {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-left: 3px solid #ee86ad;
+  border-radius: 0 9px 9px 0;
+  background: rgba(255, 255, 255, .72);
+  color: #603c52;
+}
+.card.rebeca-post .card-footer { border-top-color: #f5c8dc; }
+.card.rebeca-post:hover {
+  border-color: #d94e88;
+  box-shadow: 0 12px 28px rgba(184, 50, 105, .2);
+}
+.card-expanded-clone.rebeca-post .card-msg {
+  padding: 15px 18px;
+  border-left-width: 4px;
+  background: rgba(255, 255, 255, .82);
+}
